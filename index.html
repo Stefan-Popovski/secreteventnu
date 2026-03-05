@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="mk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Agenda | NU Academy</title>
+    <meta name="description" content="Agenda for the upcoming Saturday workshop at NU Academy.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="body-hidden">
+
+    <!-- INTRO SPLASH SCREEN -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-content">
+            <div class="intro-tag" id="intro-tag">// CLASSIFIED</div>
+            <div class="intro-headline" id="intro-headline"></div>
+            <div class="intro-subtext" id="intro-subtext"></div>
+            <div class="intro-loader">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+        </div>
+        <div class="intro-scanlines"></div>
+    </div>
+    <div class="background-effects">
+        <div class="glow-orb top-left"></div>
+        <div class="glow-orb bottom-right"></div>
+    </div>
+
+    <div class="lang-toggle">
+        <button onclick="setLang('mk')" class="lang-btn active" id="btn-mk">MK</button>
+        <button onclick="setLang('en')" class="lang-btn" id="btn-en">EN</button>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <h2 class="subtitle" data-mk="NU ACADEMY" data-en="NU ACADEMY">NU ACADEMY</h2>
+            <h1 class="title" data-mk="САБОТНА<br>РАБОТИЛНИЦА" data-en="SATURDAY<br>WORKSHOP">САБОТНА<br>РАБОТИЛНИЦА
+            </h1>
+            <p class="description"
+                data-mk="Придружете ни се на интензивна и креативна саботна работилница. Дознајте повеќе за новите технологии, дизајн и иновации."
+                data-en="Join us for an intensive and creative Saturday workshop. Learn more about new technologies, design, and innovation.">
+                Придружете ни се на интензивна и креативна саботна работилница. Дознајте повеќе за новите технологии,
+                дизајн и иновации.
+            </p>
+            <a href="#signin" class="btn primary-btn signInBtn" data-mk="Најава" data-en="Sign In">Најава</a>
+        </header>
+
+        <section class="agenda-section">
+            <h3 class="section-title" data-mk="АГЕНДА" data-en="AGENDA">АГЕНДА</h3>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="time-track">
+                        <span class="time" data-mk="10:00 - 10:30 ч" data-en="10:00 - 10:30 h">10:00 - 10:30 ч</span>
+                        <div class="node"></div>
+                    </div>
+                    <div class="content glass-card">
+                        <h4 data-mk="ПРИСТИГНУВАЊЕ И РЕГИСТРАЦИЈА" data-en="ARRIVAL AND REGISTRATION">ПРИСТИГНУВАЊЕ И
+                            РЕГИСТРАЦИЈА</h4>
+                        <p data-mk="Кафе, освежување и запознавање со менторите и учесниците."
+                            data-en="Coffee, refreshments, and meeting the mentors and participants.">Кафе, освежување и
+                            запознавање со менторите и учесниците.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-track">
+                        <span class="time" data-mk="10:30 - 12:00 ч" data-en="10:30 - 12:00 h">10:30 - 12:00 ч</span>
+                        <div class="node"></div>
+                    </div>
+                    <div class="content glass-card">
+                        <h4 data-mk="РАБОТНА СЕСИЈА " data-en="WORKING SESSION ">РАБОТНА СЕСИЈА 1</h4>
+                        <p data-mk="Вовед во концепти, тимска работа и бреинсторминг."
+                            data-en="Introduction to concepts, teamwork, and brainstorming.">Вовед во концепти, тимска
+                            работа и бреинсторминг.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-track">
+                        <span class="time" data-mk="12:00 - 12:30 ч" data-en="12:00 - 12:30 h">12:00 - 12:30 ч</span>
+                        <div class="node"></div>
+                    </div>
+                    <div class="content glass-card">
+                        <h4 data-mk="ПАУЗА ЗА ОСВЕЖУВАЊЕ" data-en="REFRESHMENT BREAK">ПАУЗА ЗА ОСВЕЖУВАЊЕ</h4>
+                        <p data-mk="Мрежно поврзување и краток одмор пред втората сесија."
+                            data-en="Networking and a short break before the second session.">Мрежно поврзување и краток
+                            одмор пред втората сесија.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-track">
+                        <span class="time" data-mk="12:30 - 14:00 ч" data-en="12:30 - 14:00 h">12:30 - 14:00 ч</span>
+                        <div class="node"></div>
+                    </div>
+                    <div class="content glass-card">
+                        <h4 data-mk="ПРЕЗЕНТАЦИЈА И ЗАТВОРАЊЕ" data-en="PRESENTATION AND CLOSING">
+                            ПРЕЗЕНТАЦИЈА И ЗАТВОРАЊЕ</h4>
+                        <p data-mk="Презентирање на решенијата и затворање на настанот."
+                            data-en="Finishing projects, presenting solutions, and event closing.">Завршување на
+                            проектите, презентирање на решенијата и затворање на настанот.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="signin" class="signin-section glass-card">
+            <h3 data-mk="Регистрирај го твоето присуство" data-en="Register your attendance">Регистрирај го твоето
+                присуство</h3>
+            <p data-mk="Ве молиме најавете се за да го потврдите вашето учество на работилницата."
+                data-en="Please sign in to confirm your participation in the workshop.">Ве молиме најавете се за да го
+                потврдите вашето учество на работилницата.</p>
+
+            <form class="signin-form"
+                onsubmit="event.preventDefault(); document.getElementById('success-message').style.display = 'block';">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder=" " required>
+                    <label for="email" data-mk="Е-маил адреса" data-en="Email address">Е-маил адреса</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required>
+                    <label for="password" data-mk="Лозинка" data-en="Password">Лозинка</label>
+                </div>
+                <button type="submit" class="btn primary-btn full-width" data-mk="Најава"
+                    data-en="Sign In">Најава</button>
+            </form>
+
+            <div id="success-message" class="success-msg"
+                style="display:none; color: #4ade80; margin-top: 1.5rem; font-weight: 600; padding: 1rem; background: rgba(74, 222, 128, 0.1); border-radius: 8px; border: 1px solid rgba(74, 222, 128, 0.2);">
+                <span data-mk="Успешно се регистриравте! Се гледаме во сабота."
+                    data-en="Successfully registered! See you on Saturday.">Успешно се регистриравте! Се гледаме во
+                    сабота.</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="partners">
+        <div class="contact-info">
+            <p>
+                <strong data-mk="Контакт:" data-en="Contact:">Контакт:</strong> +389 71 333 540<br>
+                <a href="https://nuacademy.mk" target="_blank">nuacademy.mk</a>
+            </p>
+        </div>
+
+        <p class="partners-text" data-mk="Поддржано од:" data-en="Supported by:">Поддржано од:</p>
+        <div class="logos-container">
+            <!-- Ensure these match the files we copied -->
+            <img src="ai_at_work.png" alt="AI at Work Logo" class="partner-logo ai-logo">
+            <img src="nu_academy.png" alt="NU Academy Logo" class="partner-logo nu-logo">
+        </div>
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-mk]').forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${lang}`);
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${lang}`).classList.add('active');
+        }
+
+        // ─── INTRO SPLASH ─────────────────────────────────────────────
+        (function () {
+            const headline = document.getElementById('intro-headline');
+            const subtext = document.getElementById('intro-subtext');
+            const loader = document.getElementById('loader-bar');
+            const overlay = document.getElementById('intro-overlay');
+            const body = document.body;
+
+            const headlineText = 'SECRET EVENT FOUND';
+            const subtextText = 'NU Academy // Saturday Workshop';
+
+            let hi = 0, si = 0;
+
+            function glitch(el) {
+                const chars = '!<>-_\/[]{}—=+*^?#';
+                let itr = 0;
+                const orig = el.textContent;
+                const iv = setInterval(() => {
+                    el.textContent = orig.split('').map((c, i) =>
+                        i < orig.length - 1
+                            ? chars[Math.floor(Math.random() * chars.length)]
+                            : c
+                    ).join('');
+                    if (++itr > 5) { el.textContent = orig; clearInterval(iv); }
+                }, 40);
+            }
+
+            function typeHeadline() {
+                if (hi < headlineText.length) {
+                    headline.textContent += headlineText[hi++];
+                    setTimeout(typeHeadline, 70);
+                } else {
+                    glitch(headline);
+                    setTimeout(typeSubtext, 400);
+                }
+            }
+
+            function typeSubtext() {
+                if (si < subtextText.length) {
+                    subtext.textContent += subtextText[si++];
+                    setTimeout(typeSubtext, 35);
+                } else {
+                    // Animate loader bar
+                    loader.style.transition = 'width 1.2s cubic-bezier(0.4,0,0.2,1)';
+                    loader.style.width = '100%';
+                    setTimeout(dismissIntro, 1600);
+                }
+            }
+
+            function dismissIntro() {
+                overlay.classList.add('intro-exit');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    body.classList.remove('body-hidden');
+                    body.classList.add('body-visible');
+                }, 800);
+            }
+
+            // Kick off after tiny delay so page is painted
+            setTimeout(typeHeadline, 300);
+        })();
+    </script>
+</body>
+
+</html>
