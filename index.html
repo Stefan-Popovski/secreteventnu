@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="mk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Agenda | Brainster x NU Academy</title>
+    <meta name="description" content="Agenda for the upcoming Saturday workshop at NU Academy.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="body-hidden">
+
+    <!-- INTRO SPLASH SCREEN -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-content">
+            <div class="intro-tag" id="intro-tag">// CLASSIFIED</div>
+            <div class="intro-headline" id="intro-headline"></div>
+            <div class="intro-subtext" id="intro-subtext"></div>
+            <div class="intro-loader">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+        </div>
+        <div class="intro-scanlines"></div>
+    </div>
+    <div class="background-effects">
+        <div class="glow-orb top-left"></div>
+        <div class="glow-orb bottom-right"></div>
+    </div>
+
+    <!-- PARTICLE CANVAS -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- EVENT PASSED POPUP -->
+    <div id="passed-popup" class="passed-popup-overlay" style="display:none;">
+        <div class="passed-popup-box glass-card">
+            <h3 data-mk="Настанот е завршен" data-en="Event Passed">Настанот е завршен</h3>
+            <p data-mk="Извинете, но настанот заврши! Проверувајте го вашиот маил за следниот настан."
+                data-en="We are sorry but the event has already passed! Check your email for the next one.">
+                Извинете, но настанот заврши! Проверувајте го вашиот маил за следниот настан.</p>
+            <button class="btn primary-btn" onclick="document.getElementById('passed-popup').style.display='none'">[ OK
+                ]</button>
+        </div>
+    </div>
+
+    <!-- HIDDEN EASTER EGG OVERLAY -->
+    <div id="easter-egg" class="easter-egg-overlay" style="display:none;">
+        <div class="easter-egg-box">
+            <div class="ee-glitch" data-text="ACCESS GRANTED">ACCESS GRANTED</div>
+            <p class="ee-sub">// you found the secret</p>
+            <div class="ee-message">
+                <span>🔐</span>Браво, хакеру.<br>
+                Ти ја откри тајната на веб платформата.<br><br>
+                <span class="ee-highlight">САБОТА 21.03 // 10:00 - Следен настан </span><br>
+                Донеси го твојот А-тим. 🚀
+            </div>
+            <button class="btn primary-btn" onclick="document.getElementById('easter-egg').style.display='none'">[
+                ЗАТВОРИ ]</button>
+        </div>
+    </div>
+
+    <div class="lang-toggle">
+        <button onclick="setLang('mk')" class="lang-btn active" id="btn-mk">MK</button>
+        <button onclick="setLang('en')" class="lang-btn" id="btn-en">EN</button>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <h2 class="subtitle" data-mk="BRAINSTER X NU ACADEMY" data-en="BRAINSTER X NU ACADEMY">NU ACADEMY</h2>
+            <h1 class="title" data-mk="САБОТНА<br>РАБОТИЛНИЦА" data-en="SATURDAY<br>WORKSHOP">САБОТНА<br>РАБОТИЛНИЦА
+            </h1>
+            <p class="description"
+                data-mk="Придружете ни се на интензивна и креативна саботна работилница во рамки на модулот AI Literacy. "
+                data-en="Join us for an intensive and creative Saturday workshop about model AI Literacy.">
+                Придружете ни се на интензивна и креативна саботна работилница. Дознајте повеќе за новите технологии,
+                дизајн и иновации.
+            </p>
+
+            <!-- COUNTDOWN -->
+            <div class="countdown-wrap">
+                <p class="countdown-label" data-mk="ДО ПОЧЕТОКОТ" data-en="UNTIL START">ДО ПОЧЕТОКОТ</p>
+                <div class="countdown">
+                    <div class="cd-unit"><span id="cd-days">00</span><small data-mk="ДЕНОВИ"
+                            data-en="DAYS">ДЕНОВИ</small></div>
+                    <div class="cd-sep">:</div>
+                    <div class="cd-unit"><span id="cd-hours">00</span><small data-mk="ЧАСОВИ"
+                            data-en="HOURS">ЧАСОВИ</small></div>
+                    <div class="cd-sep">:</div>
+                    <div class="cd-unit"><span id="cd-mins">00</span><small data-mk="МИНУТИ"
+                            data-en="MINUTES">МИНУТИ</small></div>
+                    <div class="cd-sep">:</div>
+                    <div class="cd-unit"><span id="cd-secs">00</span><small data-mk="СЕКУНДИ"
+                            data-en="SECONDS">СЕКУНДИ</small></div>
+                </div>
+            </div>
+            <a href="#signin" class="btn primary-btn signInBtn" data-mk="Најава" data-en="Sign In">Најава</a>
+        </header>
+
+        <section class="agenda-section">
+            <h3 class="section-title" data-mk="АГЕНДА" data-en="AGENDA">АГЕНДА</h3>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="time-track">
+                        <span class="time" data-mk="10:00 - 10:30 ч" data-en="10:00 - 10:30 h">10:00 - 10:30 ч</span>
+                        <div class="node"></div>
+                    </div>
+                    <div class="content glass-card">
+                        <h4 data-mk="ПРИСТИГНУВАЊЕ И РЕГИСТРАЦИЈА" data-en="ARRIVAL AND REGISTRATION">ПРИСТИГНУВАЊЕ И
+                            РЕГИСТРАЦИЈА</h4>
+                        <p data-mk="Кафе, освежување и запознавање со менторите и учесниците."
+                            data-en="Coffee, refreshments, and meeting the mentors and participants.">Кафе, освежување и
+                            запознавање со менторите и учесниците.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-track">
+                        <span class="time" data-mk="10:30 - 11:00 ч" data-en="10:30 - 11:00 h">10:30 - 11:00 ч</span>
+                        <div class="node"></div>
+                    </div>
+                    <div class="content glass-card">
+                        <h4 data-mk="ЗАПОЗНАВАЊЕ СО НАСТАНОТ И ТИМСКА РАБОТА"
+                            data-en="INTRODUCTION TO THE EVENT AND TEAMWORK ">ЗАПОЗНАВАЊЕ СО НАСТАНОТ И ТИМСКА РАБОТА
+                        </h4>
+                        <p data-mk="Вовед во задачата, концепти и тимската работа."
+                            data-en="Introduction to the task, concept and teamwork.">Вовед во задачата, концепти и
+                            тимската работа.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-track">
+                        <span class="time" data-mk="11:00 - 13:00 ч" data-en="11:00 - 13:00 h">11:00 - 13:00 ч</span>
+                        <div class="node"></div>
+                    </div>
+                    <div class="content glass-card">
+                        <h4 data-mk="РАБОТНА СЕСИЈА ЗА ПРОЕКТОТ" data-en="WORKSHOP: AI LITERACY">РАБОТНА СЕСИЈА ЗА
+                            ПРОЕКТОТ</h4>
+                        <p data-mk="Brainstorming и развивање идеи. Подготовка и креирање на презентација"
+                            data-en="Brainstorming and developing ideas. Preparation and creation of the presentation.">
+                            Brainstorming и развивање идеи. Подготовка и креирање на презентација</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-track">
+                        <span class="time" data-mk="13:00 - 14:00 ч" data-en="13:00 - 14:00 h">13:00 - 14:00 ч</span>
+                        <div class="node"></div>
+                    </div>
+                    <div class="content glass-card">
+                        <h4 data-mk="ПРЕЗЕНТАЦИЈА И ЗАТВОРАЊЕ" data-en="PRESENTATION AND CLOSING">
+                            ПРЕЗЕНТАЦИЈА И ЗАТВОРАЊЕ</h4>
+                        <p data-mk="Презентирање на решенијата и затворање на настанот."
+                            data-en="Finishing projects, presenting solutions, and event closing.">Завршување на
+                            проектите, презентирање на решенијата и затворање на настанот.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="signin" class="signin-section glass-card">
+            <h3 data-mk="Регистрирај го твоето присуство" data-en="Register your attendance">Регистрирај го твоето
+                присуство</h3>
+            <p data-mk="Ве молиме најавете се за да го потврдите вашето учество на работилницата."
+                data-en="Please sign in to confirm your participation in the workshop.">Ве молиме најавете се за да го
+                потврдите вашето учество на работилницата.</p>
+
+            <form class="signin-form"
+                onsubmit="event.preventDefault(); document.getElementById('success-message').style.display = 'block';">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder=" " required>
+                    <label for="email" data-mk="Е-маил адреса" data-en="Email address">Е-маил адреса</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required>
+                    <label for="password" data-mk="Лозинка" data-en="Password">Лозинка</label>
+                </div>
+                <button type="submit" class="btn primary-btn full-width" data-mk="Најава"
+                    data-en="Sign In">Најава</button>
+            </form>
+
+            <div id="success-message" class="success-msg"
+                style="display:none; color: #4ade80; margin-top: 1.5rem; font-weight: 600; padding: 1rem; background: rgba(74, 222, 128, 0.1); border-radius: 8px; border: 1px solid rgba(74, 222, 128, 0.2);">
+                <span data-mk="Успешно се регистриравте! Се гледаме во сабота."
+                    data-en="Successfully registered! See you on Saturday.">Успешно се регистриравте! Се гледаме во
+                    сабота.</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3 class="footer-title">NU ACADEMY</h3>
+                <p class="footer-desc" data-mk="Едукативен центар за дизајн, технологија и иновации."
+                    data-en="Educational center for design, technology, and innovation.">Едукативен центар за дизајн,
+                    технологија и иновации.</p>
+                <div class="contact-links">
+                    <a href="mailto: ask@nuacademy.mk"> ask@nuacademy.mk</a>
+                    <a href="tel:+38971333540">+389 71 333 540</a>
+                </div>
+            </div>
+
+            <div class="footer-partners">
+                <p class="partners-label" data-mk="" data-en="">
+                </p>
+                <div class="footer-logos">
+                    <img src="ai_at_work.png" alt="AI at Work Logo" class="footer-logo">
+                    <img src="nu_academy.png" alt="NU Academy Logo" class="footer-logo">
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <p class="social-label" data-mk="Следете нѐ" data-en="Follow us">Следете нѐ</p>
+                <div class="social-icons">
+                    <a href="https://nuacademy.mk" target="_blank" class="social-icon" aria-label="Website">
+                        <svg xmlns="http://www.w3.org/2007/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                            <path d="M2 12h20" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/nuacademy.mk/" target="_blank" class="social-icon"
+                        aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2007/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-instagram">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61566350350780" target="_blank" class="social-icon"
+                        aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2007/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-facebook">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Brainster x NU Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-mk]').forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${lang}`);
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${lang}`).classList.add('active');
+        }
+
+        // ─── INTRO SPLASH ─────────────────────────────────────────────
+        (function () {
+            const headline = document.getElementById('intro-headline');
+            const subtext = document.getElementById('intro-subtext');
+            const loader = document.getElementById('loader-bar');
+            const overlay = document.getElementById('intro-overlay');
+            const body = document.body;
+
+            const headlineText = 'SECRET EVENT FOUND';
+            const subtextText = 'NU Academy // Saturday Workshop';
+
+            let hi = 0, si = 0;
+
+            function glitch(el) {
+                const chars = '!<>-_\/[]{}—=+*^?#';
+                let itr = 0;
+                const orig = el.textContent;
+                const iv = setInterval(() => {
+                    el.textContent = orig.split('').map((c, i) =>
+                        i < orig.length - 1
+                            ? chars[Math.floor(Math.random() * chars.length)]
+                            : c
+                    ).join('');
+                    if (++itr > 5) { el.textContent = orig; clearInterval(iv); }
+                }, 40);
+            }
+
+            function typeHeadline() {
+                if (hi < headlineText.length) {
+                    headline.textContent += headlineText[hi++];
+                    setTimeout(typeHeadline, 70);
+                } else {
+                    glitch(headline);
+                    setTimeout(typeSubtext, 400);
+                }
+            }
+
+            function typeSubtext() {
+                if (si < subtextText.length) {
+                    subtext.textContent += subtextText[si++];
+                    setTimeout(typeSubtext, 35);
+                } else {
+                    loader.style.transition = 'width 1.2s cubic-bezier(0.4,0,0.2,1)';
+                    loader.style.width = '100%';
+                    setTimeout(dismissIntro, 1600);
+                }
+            }
+
+            function dismissIntro() {
+                overlay.classList.add('intro-exit');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    body.classList.remove('body-hidden');
+                    body.classList.add('body-visible');
+                }, 800);
+            }
+
+            setTimeout(typeHeadline, 300);
+        })();
+
+        // ─── COUNTDOWN TIMER ──────────────────────────────────────────
+        (function () {
+            // Workshop: Saturday 07 March 2026 at 10:00 local time
+            const eventDate = new Date('2026-03-07T10:00:00');
+
+            function pad(n) { return String(n).padStart(2, '0'); }
+
+            function tick() {
+                const now = new Date();
+                const diff = eventDate - now;
+                if (diff <= 0) {
+                    // Event has passed!
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-mins').textContent = '00';
+                    document.getElementById('cd-secs').textContent = '00';
+
+                    const cdLabel = document.querySelector('.countdown-label');
+                    if (!cdLabel.classList.contains('event-passed-text')) {
+                        cdLabel.innerHTML = '<span class="flash-red"></span> ОВОЈ НАСТАН ЗАВРШИ <span class="flash-red"></span>';
+                        cdLabel.dataset.mk = '<span class="flash-red"></span> ОВОЈ НАСТАН ЗАВРШИ <span class="flash-red"></span>';
+                        cdLabel.dataset.en = '<span class="flash-red"></span> EVENT PASSED <span class="flash-red"></span>';
+                        const currentLang = document.documentElement.lang || 'mk';
+                        cdLabel.innerHTML = cdLabel.dataset[currentLang];
+                        cdLabel.classList.add('event-passed-text');
+                    }
+
+                    // Show popup if not shown yet
+                    if (!window.passedPopupShown) {
+                        const passedPopup = document.getElementById('passed-popup');
+                        if (passedPopup) {
+                            passedPopup.style.display = 'flex';
+                        }
+                        window.passedPopupShown = true;
+                    }
+
+                    // Disable and modify buttons
+                    document.querySelectorAll('.btn').forEach(btn => {
+                        if (btn.classList.contains('primary-btn') && !btn.closest('.passed-popup-box') && !btn.closest('#easter-egg')) {
+                            btn.classList.add('btn-disabled');
+                            if (btn.tagName === 'A') btn.href = 'javascript:void(0)';
+                            if (btn.tagName === 'BUTTON') {
+                                btn.type = 'button';
+                                btn.onclick = (e) => e.preventDefault();
+                            }
+                        }
+                    });
+
+                    return;
+                }
+                const days = Math.floor(diff / 86400000);
+                const hours = Math.floor((diff % 86400000) / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+
+                document.getElementById('cd-days').textContent = pad(days);
+                document.getElementById('cd-hours').textContent = pad(hours);
+                document.getElementById('cd-mins').textContent = pad(mins);
+                document.getElementById('cd-secs').textContent = pad(secs);
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        })();
+
+        // ─── PARTICLE CANVAS ──────────────────────────────────────────
+        (function () {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H, particles = [];
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const PARTICLE_COUNT = 70;
+            const COLORS = ['#7b2cbf', '#c77dff', '#ff3b8b', '#3a0ca3'];
+
+            function createParticle() {
+                return {
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    r: Math.random() * 1.5 + 0.4,
+                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    alpha: Math.random() * 0.5 + 0.15
+                };
+            }
+
+            for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(createParticle());
+
+            // Connection distance
+            const CONN_DIST = 130;
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+
+                // Draw connections
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < CONN_DIST) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(123,44,191,${0.15 * (1 - dist / CONN_DIST)})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Draw particles
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Wrap around
+                    if (p.x < 0) p.x = W;
+                    if (p.x > W) p.x = 0;
+                    if (p.y < 0) p.y = H;
+                    if (p.y > H) p.y = 0;
+                });
+
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // ─── KONAMI CODE EASTER EGG ───────────────────────────────────
+        // Sequence: ↑ ↑ ↓ ↓ ← → ← → B A
+        (function () {
+            const CODE = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+            let pos = 0;
+            document.addEventListener('keydown', function (e) {
+                if (e.keyCode === CODE[pos]) {
+                    pos++;
+                    if (pos === CODE.length) {
+                        pos = 0;
+                        showEasterEgg();
+                    }
+                } else {
+                    pos = 0;
+                }
+            });
+
+            // Also: long-press the title for 2 seconds on mobile
+            let pressTimer;
+            const titleEl = document.querySelector('.title');
+            if (titleEl) {
+                titleEl.addEventListener('touchstart', () => {
+                    pressTimer = setTimeout(showEasterEgg, 2000);
+                });
+                titleEl.addEventListener('touchend', () => clearTimeout(pressTimer));
+                titleEl.addEventListener('touchmove', () => clearTimeout(pressTimer));
+            }
+
+            function showEasterEgg() {
+                const egg = document.getElementById('easter-egg');
+                egg.style.display = 'flex';
+                // Trigger glitch animation on the text
+                const glitchEl = egg.querySelector('.ee-glitch');
+                glitchEl.classList.remove('ee-glitch-active');
+                void glitchEl.offsetWidth; // reflow
+                glitchEl.classList.add('ee-glitch-active');
+            }
+        })();
+    </script>
+</body>
+
+</html>
